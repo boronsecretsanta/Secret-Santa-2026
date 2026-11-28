@@ -2413,26 +2413,24 @@ button:disabled {
             <strong>INTERCEPTED AUDIO TRANSMISSIONS</strong><br><br>
             NPIS recovered three incomplete music transmissions.<br><br>
             Identify all three songs. Replaying a transmission is permitted, but each playback stops when the currently available signal window ends.
+            <div id="audioTime01" class="audio-time"></div>
         </div>
         <div class="audio-grid">
             <section class="audio-card">
                 <h3>TRANSMISSION 01</h3>
                 <button id="playTrack01" class="audio-play-button" type="button" onclick="playTimedTrack(0)">▶ PLAY TRANSMISSION</button>
-                <div id="audioTime01" class="audio-time"></div>
                 <input id="songAnswer01" class="audio-answer" type="text" autocomplete="off" placeholder="Enter song title">
                 <audio id="audioTrack01" preload="metadata" src="audio/song-01.mp3"></audio>
             </section>
             <section class="audio-card">
                 <h3>TRANSMISSION 02</h3>
                 <button id="playTrack02" class="audio-play-button" type="button" onclick="playTimedTrack(1)">▶ PLAY TRANSMISSION</button>
-                <div id="audioTime02" class="audio-time"></div>
                 <input id="songAnswer02" class="audio-answer" type="text" autocomplete="off" placeholder="Enter song title">
                 <audio id="audioTrack02" preload="metadata" src="audio/song-02.mp3"></audio>
             </section>
             <section class="audio-card">
                 <h3>TRANSMISSION 03</h3>
                 <button id="playTrack03" class="audio-play-button" type="button" onclick="playTimedTrack(2)">▶ PLAY TRANSMISSION</button>
-                <div id="audioTime03" class="audio-time"></div>
                 <input id="songAnswer03" class="audio-answer" type="text" autocomplete="off" placeholder="Enter song title">
                 <audio id="audioTrack03" preload="metadata" src="audio/song-03.mp3"></audio>
             </section>
@@ -2604,8 +2602,8 @@ const SONG_ANSWERS = [
 const MUSIC_RELEASE_START = new Date(2026, 11, 7, 12, 0, 0);
 const MUSIC_INITIAL_SECONDS = [
     0.5,  // Track 01: Last Christmas
-    2.5,  // Track 02: It's the Most Wonderful Time of the Year
-    2.5   // Track 03: All I Want for Christmas Is You
+    0.5,  // Track 02: It's the Most Wonderful Time of the Year
+    0.5   // Track 03: All I Want for Christmas Is You
 ];
 const MUSIC_SECONDS_PER_DAY = 0.5;
 
