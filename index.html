@@ -1259,6 +1259,47 @@ button:disabled {
 .sequence-input:disabled { opacity:.72; }
 .sequence-input.correct { border-color:#7dff9f; background:#0c2a16; }
 
+
+/* =====================================
+   ASSIGNMENT 005 LOCKOUT
+===================================== */
+.lockout-panel {
+    display: none;
+    margin-top: 14px;
+    padding: 14px 16px;
+    border: 1px solid #922626;
+    background: rgba(146, 38, 38, .12);
+    color: #742020;
+    font-weight: bold;
+    line-height: 1.6;
+    text-align: center;
+}
+.corrupted-transmission {
+    margin-top: 24px;
+    padding: 22px 26px;
+    border-left: 6px solid #922626;
+    background: rgba(146, 38, 38, .08);
+    font-family: Georgia, serif;
+    line-height: 1.75;
+}
+.corrupted-transmission strong:first-child {
+    display: block;
+    margin-bottom: 14px;
+    color: #922626;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+.transmission-lines {
+    margin-top: 18px;
+    padding: 18px;
+    border: 1px dashed #81765d;
+    background: rgba(255,255,255,.22);
+}
+.transmission-lines p {
+    margin: 0 0 14px;
+}
+
 </style>
 
 </head>
@@ -2467,37 +2508,118 @@ button:disabled {
 <section id="evidence005" class="screen">
     <main class="evidence-document">
         <button class="back-button" type="button" onclick="showDashboard()">← RETURN TO DASHBOARD</button>
-        <div class="evidence-topline"><span>NORTH POLE INTELLIGENCE SERVICE</span><span>CASE SS-2026</span></div>
-        <h2>WHO IS ON THE NICE LIST?</h2>
-        <div class="evidence-subtitle">ELF ASSIGNMENT 005 // OPERATION WARM WELCOME</div>
-        <div class="evidence-briefing">
-            <strong>PHYSICAL RECOVERY REQUIRED</strong><br><br>
-            NPIS has concealed a logic file inside a Christmas ornament. Recover the designated ornament and retrieve the Murdoku puzzle hidden inside.
+
+        <div class="evidence-topline">
+            <span>NORTH POLE INTELLIGENCE SERVICE</span>
+            <span>CASE SS-2026</span>
         </div>
-        <div class="warning-box">SAFETY PROTOCOL: Only break the designated prop ornament in the prepared safe area. Wear eye protection, keep others at a safe distance and collect all fragments immediately. Do not break office or personal decorations.</div>
+
+        <h2>WHO IS ON THE NICE LIST?</h2>
+
+        <div class="evidence-subtitle">
+            ELF ASSIGNMENT 005 // NICE LIST INTELLIGENCE
+        </div>
+
+        <div class="evidence-briefing">
+            <strong>NPIS INTERCEPT // PARTIALLY CORRUPTED</strong>
+            <br><br>
+            Agent, we recovered the following transmission.
+            <br>
+            Most of it appears to be Christmas nonsense.
+            <br><br>
+            Intelligence suggests that <strong>some lines contain more warmth than others.</strong>
+            <br>
+            <strong>Find what they have in common.</strong>
+        </div>
+
+        <div class="corrupted-transmission">
+            <strong>// RECOVERED TRANSMISSION</strong>
+
+            <div class="transmission-lines">
+                <p>
+                    <strong>F</strong>rost covers the windows tonight.<br>
+                    <strong>I</strong>cicles hang silently from the roof.<br>
+                    <strong>R</strong>eindeer tracks disappear into the snow.<br>
+                    <strong>E</strong>lves have already left the building.
+                </p>
+
+                <p>
+                    <strong>P</strong>resents are waiting to be delivered.<br>
+                    <strong>L</strong>ights are glowing throughout the North Pole.<br>
+                    <strong>A</strong>ll agents should remain alert.<br>
+                    <strong>C</strong>hristmas is almost here.<br>
+                    <strong>E</strong>very secret has a place to hide.
+                </p>
+            </div>
+        </div>
+
         <div class="mission-prop">
             <h3>// FIELD PROCEDURE</h3>
             <ol>
-                <li>Locate the designated NPIS Christmas ornament.</li>
-                <li>Open or break the prop ornament using the prepared safety procedure.</li>
-                <li>Recover the Murdoku puzzle.</li>
-                <li>Solve the Murdoku and enter the final identification key below.</li>
+                <li>Decode the hidden location in the intercepted transmission.</li>
+                <li>Proceed to that location.</li>
+                <li>Recover the “Who Is on the Nice List?” puzzle.</li>
+                <li>Solve the puzzle and identify the person on the Nice List.</li>
+                <li>Enter the name below.</li>
             </ol>
         </div>
+
         <div class="evidence-assignment">
-            <div class="evidence-steps"><strong>// MURDOKU RULE</strong><p>Use the clues in the recovered grid to complete the murder-themed logic puzzle. The final marked cells reveal the identification key.</p></div>
+            <div class="evidence-steps">
+                <strong>// NICE LIST PROTOCOL</strong>
+                <p>
+                    Review every clue carefully. Only one person satisfies all Nice List conditions.
+                </p>
+                <p>
+                    Warning: an incorrect identification triggers a two-hour security lockout.
+                </p>
+            </div>
+
             <div class="code-box">
-                <label for="evidenceCode005">MURDOKU IDENTIFICATION KEY</label>
-                <input id="evidenceCode005" class="evidence-input" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="ENTER KEY">
-                <button id="submitEvidenceButton005" class="green-button full-button" type="button" onclick="submitEvidence005()">SUBMIT EVIDENCE</button>
+                <label for="evidenceCode005">NICE LIST IDENTIFICATION</label>
+
+                <input
+                    id="evidenceCode005"
+                    class="evidence-input"
+                    type="text"
+                    maxlength="30"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="ENTER NAME"
+                >
+
+                <button
+                    id="submitEvidenceButton005"
+                    class="green-button full-button"
+                    type="button"
+                    onclick="submitEvidence005()"
+                >
+                    SUBMIT IDENTIFICATION
+                </button>
+
                 <div id="evidenceMessage005" class="message" aria-live="polite"></div>
+
+                <div id="niceListLockoutPanel" class="lockout-panel" aria-live="polite">
+                    SECURITY LOCKOUT ACTIVE<br>
+                    NEW ATTEMPT AVAILABLE IN<br>
+                    <span id="niceListLockoutCountdown">02:00:00</span>
+                </div>
             </div>
         </div>
+
         <div id="evidenceAccepted005" class="evidence-accepted">
-            <h3 style="color:#1f6737;">✓ MURDOKU SOLVED</h3>
-            <p>The recovered ornament intelligence has been verified.</p>
-            <div class="location-result" style="border-left-color:#286039;">LOGIC FILE COMPLETE.<br><br>ELF ASSIGNMENT 006 HAS BEEN UNLOCKED.</div>
-            <div class="center" style="margin-top:18px;"><button class="green-button" type="button" onclick="showDashboard()">RETURN TO CASE DASHBOARD</button></div>
+            <h3 style="color:#1f6737;">✓ NICE LIST IDENTITY CONFIRMED</h3>
+            <p>
+                <strong>DARYL</strong> has been verified as the correct Nice List identification.
+            </p>
+            <div class="location-result" style="border-left-color:#286039;">
+                NICE LIST INVESTIGATION COMPLETE.
+                <br><br>
+                ELF ASSIGNMENT 006 HAS BEEN UNLOCKED.
+            </div>
+            <div class="center" style="margin-top:18px;">
+                <button class="green-button" type="button" onclick="showDashboard()">RETURN TO CASE DASHBOARD</button>
+            </div>
         </div>
     </main>
 </section>
@@ -2621,12 +2743,14 @@ const MUSIC_FIRST_INCREMENT = 0.1;
 const MUSIC_MAX_SECONDS = 30;
 
 /* Replace these answers when the physical puzzles are final. */
-const MURDOKU_ANSWER = "REPLACE WITH MURDOKU ANSWER";
+const NICE_LIST_ANSWER = "DARYL";
+const NICE_LIST_LOCKOUT_DURATION = 2 * 60 * 60 * 1000;
 const LIBRARY_ANSWER = "REPLACE WITH LIBRARY ANSWER";
 const FINAL_PUZZLE_ANSWER = "REPLACE WITH FINAL PUZZLE ANSWER";
 
 let activeAudio = null;
 let activeAudioStopTimeout = null;
+let niceListLockoutInterval = null;
 
 
 const envelopeData = [
@@ -4606,8 +4730,155 @@ function verifyConfiguredAnswer(inputId, buttonId, messageId, acceptedId, config
     }
 }
 
-function openEvidence005() { openPhysicalAssignment("evidence005", 4, 5, "evidenceCode005", "submitEvidenceButton005", "evidenceAccepted005", "evidenceMessage005"); }
-function submitEvidence005() { verifyConfiguredAnswer("evidenceCode005", "submitEvidenceButton005", "evidenceMessage005", "evidenceAccepted005", MURDOKU_ANSWER, 5, "✓ MURDOKU KEY CONFIRMED"); }
+function niceListLockoutStorageKey() {
+    return "npis-" + slugify(currentAgent) + "-nice-list-lock-until";
+}
+
+function getNiceListLockoutUntil() {
+    return Number(localStorage.getItem(niceListLockoutStorageKey()) || 0);
+}
+
+function setNiceListLockout() {
+    const lockUntil = Date.now() + NICE_LIST_LOCKOUT_DURATION;
+    localStorage.setItem(niceListLockoutStorageKey(), String(lockUntil));
+    return lockUntil;
+}
+
+function clearNiceListLockout() {
+    localStorage.removeItem(niceListLockoutStorageKey());
+}
+
+function stopNiceListLockoutTimer() {
+    if (niceListLockoutInterval) {
+        clearInterval(niceListLockoutInterval);
+        niceListLockoutInterval = null;
+    }
+}
+
+function formatLockoutTime(milliseconds) {
+    const totalSeconds = Math.max(0, Math.ceil(milliseconds / 1000));
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    return [hours, minutes, seconds]
+        .map(function(value) { return String(value).padStart(2, "0"); })
+        .join(":");
+}
+
+function updateNiceListLockoutDisplay() {
+    const input = document.getElementById("evidenceCode005");
+    const button = document.getElementById("submitEvidenceButton005");
+    const panel = document.getElementById("niceListLockoutPanel");
+    const countdown = document.getElementById("niceListLockoutCountdown");
+    const message = document.getElementById("evidenceMessage005");
+    const remaining = getNiceListLockoutUntil() - Date.now();
+
+    if (remaining <= 0) {
+        clearNiceListLockout();
+        stopNiceListLockoutTimer();
+        panel.style.display = "none";
+        input.disabled = false;
+        button.disabled = false;
+        message.style.color = "#7dff9f";
+        message.textContent = "✓ SECURITY LOCKOUT ENDED // NEW ATTEMPT AUTHORIZED";
+        input.focus();
+        return;
+    }
+
+    panel.style.display = "block";
+    countdown.textContent = formatLockoutTime(remaining);
+    input.disabled = true;
+    button.disabled = true;
+    message.style.color = "#ff6666";
+    message.textContent = "⛔ SECURITY LOCKOUT ACTIVE";
+}
+
+function startNiceListLockoutTimer() {
+    stopNiceListLockoutTimer();
+    updateNiceListLockoutDisplay();
+    niceListLockoutInterval = setInterval(updateNiceListLockoutDisplay, 1000);
+}
+
+function openEvidence005() {
+    if (getProgress() < 4) {
+        showDashboard();
+        return;
+    }
+
+    setScreen("evidence005");
+
+    const solved = getProgress() >= 5;
+    const input = document.getElementById("evidenceCode005");
+    const button = document.getElementById("submitEvidenceButton005");
+    const accepted = document.getElementById("evidenceAccepted005");
+    const message = document.getElementById("evidenceMessage005");
+    const panel = document.getElementById("niceListLockoutPanel");
+
+    accepted.style.display = solved ? "block" : "none";
+    panel.style.display = "none";
+
+    if (solved) {
+        stopNiceListLockoutTimer();
+        clearNiceListLockout();
+        input.value = "DARYL";
+        input.disabled = true;
+        button.disabled = true;
+        message.style.color = "#7dff9f";
+        message.textContent = "✓ NICE LIST IDENTITY PREVIOUSLY CONFIRMED";
+        return;
+    }
+
+    input.value = "";
+
+    if (getNiceListLockoutUntil() > Date.now()) {
+        startNiceListLockoutTimer();
+    } else {
+        clearNiceListLockout();
+        input.disabled = false;
+        button.disabled = false;
+        message.textContent = "";
+        setTimeout(function() { input.focus(); }, 150);
+    }
+}
+
+function submitEvidence005() {
+    const input = document.getElementById("evidenceCode005");
+    const button = document.getElementById("submitEvidenceButton005");
+    const message = document.getElementById("evidenceMessage005");
+    const answer = normalizeAnswer(input.value);
+
+    if (getNiceListLockoutUntil() > Date.now()) {
+        startNiceListLockoutTimer();
+        return;
+    }
+
+    if (!answer) {
+        message.style.color = "#ff6666";
+        message.textContent = "⚠ ENTER A NAME BEFORE CONTINUING.";
+        input.focus();
+        return;
+    }
+
+    if (answer === normalizeAnswer(NICE_LIST_ANSWER)) {
+        clearNiceListLockout();
+        stopNiceListLockoutTimer();
+        message.style.color = "#7dff9f";
+        message.textContent = "✓ NICE LIST IDENTITY CONFIRMED";
+        setProgress(5);
+        input.value = "DARYL";
+        input.disabled = true;
+        button.disabled = true;
+        document.getElementById("niceListLockoutPanel").style.display = "none";
+        document.getElementById("evidenceAccepted005").style.display = "block";
+        document.getElementById("evidenceAccepted005").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+    }
+
+    setNiceListLockout();
+    input.value = "";
+    startNiceListLockoutTimer();
+}
 function openEvidence006() { openPhysicalAssignment("evidence006", 5, 6, "evidenceCode006", "submitEvidenceButton006", "evidenceAccepted006", "evidenceMessage006"); }
 function submitEvidence006() { verifyConfiguredAnswer("evidenceCode006", "submitEvidenceButton006", "evidenceMessage006", "evidenceAccepted006", LIBRARY_ANSWER, 6, "✓ LIBRARY KEY CONFIRMED"); }
 function openEvidence007() { openPhysicalAssignment("evidence007", 6, 7, "evidenceCode007", "submitEvidenceButton007", "evidenceAccepted007", "evidenceMessage007"); }
