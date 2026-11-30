@@ -1300,6 +1300,12 @@ button:disabled {
     margin: 0 0 14px;
 }
 
+
+/* Assignment 004 per-track lockouts */
+.audio-lockout-panel{display:none;margin-top:10px;padding:10px;border:1px solid #922626;background:rgba(146,38,38,.10);color:#742020;font-size:10px;font-weight:bold;line-height:1.5;text-align:center}
+.audio-card.solved-track{border-color:#286039;background:rgba(40,96,57,.10)}
+.audio-card.solved-track .audio-answer{border-color:#286039;background:#eef8ee}
+
 </style>
 
 </head>
@@ -2474,18 +2480,21 @@ button:disabled {
                 <h3>TRANSMISSION 01</h3>
                 <button id="playTrack01" class="audio-play-button" type="button" onclick="playTimedTrack(0)">▶ PLAY TRANSMISSION</button>
                 <input id="songAnswer01" class="audio-answer" type="text" autocomplete="off" placeholder="Enter song title">
+                  <div id="audioLockoutPanel01" class="audio-lockout-panel" aria-live="polite">SECURITY LOCKOUT ACTIVE<br>NEW ATTEMPT AVAILABLE IN<br><span id="audioLockoutCountdown01">02:00:00</span></div>
                 <audio id="audioTrack01" preload="metadata" src="audio/song-01.mp3"></audio>
             </section>
             <section class="audio-card">
                 <h3>TRANSMISSION 02</h3>
                 <button id="playTrack02" class="audio-play-button" type="button" onclick="playTimedTrack(1)">▶ PLAY TRANSMISSION</button>
                 <input id="songAnswer02" class="audio-answer" type="text" autocomplete="off" placeholder="Enter song title">
+                  <div id="audioLockoutPanel02" class="audio-lockout-panel" aria-live="polite">SECURITY LOCKOUT ACTIVE<br>NEW ATTEMPT AVAILABLE IN<br><span id="audioLockoutCountdown02">02:00:00</span></div>
                 <audio id="audioTrack02" preload="metadata" src="audio/song-02.mp3"></audio>
             </section>
             <section class="audio-card">
                 <h3>TRANSMISSION 03</h3>
                 <button id="playTrack03" class="audio-play-button" type="button" onclick="playTimedTrack(2)">▶ PLAY TRANSMISSION</button>
                 <input id="songAnswer03" class="audio-answer" type="text" autocomplete="off" placeholder="Enter song title">
+                  <div id="audioLockoutPanel03" class="audio-lockout-panel" aria-live="polite">SECURITY LOCKOUT ACTIVE<br>NEW ATTEMPT AVAILABLE IN<br><span id="audioLockoutCountdown03">02:00:00</span></div>
                 <audio id="audioTrack03" preload="metadata" src="audio/song-03.mp3"></audio>
             </section>
         </div>
@@ -2755,6 +2764,9 @@ const FINAL_PUZZLE_ANSWER = "REPLACE WITH FINAL PUZZLE ANSWER";
 
 let activeAudio = null;
 let activeAudioStopTimeout = null;
+const AUDIO_GUESS_LOCKOUT_DURATION = 2 * 60 * 60 * 1000;
+let audioGuessLockoutIntervals = [null, null, null];
+let audioTrackSolved = [false, false, false];
 let niceListLockoutInterval = null;
 
 
@@ -4643,52 +4655,193 @@ function playTimedTrack(trackIndex) {
     }, seconds * 1000);
 }
 
+function audioGuessLockoutStorageKey(trackIndex) {
+    return "npis-" + slugify(currentAgent) + "-audio-track-" + (trackIndex + 1) + "-lock-until";
+}
+
+function audioTrackSolvedStorageKey(trackIndex) {
+    return "npis-" + slugify(currentAgent) + "-audio-track-" + (trackIndex + 1) + "-solved";
+}
+
+function getAudioGuessLockoutUntil(trackIndex) {
+    return Number(localStorage.getItem(audioGuessLockoutStorageKey(trackIndex)) || 0);
+}
+
+function setAudioGuessLockout(trackIndex) {
+    const lockUntil = Date.now() + AUDIO_GUESS_LOCKOUT_DURATION;
+    localStorage.setItem(audioGuessLockoutStorageKey(trackIndex), String(lockUntil));
+    return lockUntil;
+}
+
+function clearAudioGuessLockout(trackIndex) {
+    localStorage.removeItem(audioGuessLockoutStorageKey(trackIndex));
+}
+
+function isAudioTrackSolved(trackIndex) {
+    return localStorage.getItem(audioTrackSolvedStorageKey(trackIndex)) === "true";
+}
+
+function markAudioTrackSolved(trackIndex) {
+    localStorage.setItem(audioTrackSolvedStorageKey(trackIndex), "true");
+    audioTrackSolved[trackIndex] = true;
+}
+
+function stopAudioGuessLockoutTimer(trackIndex) {
+    if (audioGuessLockoutIntervals[trackIndex]) {
+        clearInterval(audioGuessLockoutIntervals[trackIndex]);
+        audioGuessLockoutIntervals[trackIndex] = null;
+    }
+}
+
+function stopAllAudioGuessLockoutTimers() {
+    for (let i = 0; i < 3; i++) stopAudioGuessLockoutTimer(i);
+}
+
+function updateAudioGuessLockoutDisplay(trackIndex) {
+    const number = trackIndex + 1;
+    const input = document.getElementById("songAnswer0" + number);
+    const panel = document.getElementById("audioLockoutPanel0" + number);
+    const countdown = document.getElementById("audioLockoutCountdown0" + number);
+    const remaining = getAudioGuessLockoutUntil(trackIndex) - Date.now();
+
+    if (isAudioTrackSolved(trackIndex)) {
+        stopAudioGuessLockoutTimer(trackIndex);
+        clearAudioGuessLockout(trackIndex);
+        panel.style.display = "none";
+        input.value = SONG_ANSWERS[trackIndex];
+        input.disabled = true;
+        input.closest(".audio-card").classList.add("solved-track");
+        return;
+    }
+
+    if (remaining <= 0) {
+        clearAudioGuessLockout(trackIndex);
+        stopAudioGuessLockoutTimer(trackIndex);
+        panel.style.display = "none";
+        input.disabled = false;
+        return;
+    }
+
+    panel.style.display = "block";
+    countdown.textContent = formatLockoutTime(remaining);
+    input.disabled = true;
+}
+
+function startAudioGuessLockoutTimer(trackIndex) {
+    stopAudioGuessLockoutTimer(trackIndex);
+    updateAudioGuessLockoutDisplay(trackIndex);
+    audioGuessLockoutIntervals[trackIndex] = setInterval(function() {
+        updateAudioGuessLockoutDisplay(trackIndex);
+    }, 1000);
+}
+
+function initializeAudioGuessStates() {
+    for (let i = 0; i < 3; i++) {
+        audioTrackSolved[i] = isAudioTrackSolved(i);
+        const input = document.getElementById("songAnswer0" + (i + 1));
+        const panel = document.getElementById("audioLockoutPanel0" + (i + 1));
+        input.closest(".audio-card").classList.remove("solved-track");
+        panel.style.display = "none";
+
+        if (audioTrackSolved[i]) {
+            updateAudioGuessLockoutDisplay(i);
+        } else if (getAudioGuessLockoutUntil(i) > Date.now()) {
+            startAudioGuessLockoutTimer(i);
+        } else {
+            clearAudioGuessLockout(i);
+            input.disabled = false;
+        }
+    }
+}
+
 function openEvidence004() {
     if (getProgress() < 3) {
         showDashboard();
         return;
     }
+
     setScreen("evidence004");
     const solved = getProgress() >= 4;
     updateAudioAvailability();
+    initializeAudioGuessStates();
+
     document.getElementById("evidenceAccepted004").style.display = solved ? "block" : "none";
     document.getElementById("submitEvidenceButton004").disabled = solved;
-    ["songAnswer01", "songAnswer02", "songAnswer03"].forEach(function(id) {
-        document.getElementById(id).disabled = solved;
-    });
-    document.getElementById("evidenceMessage004").textContent = solved ? "✓ AUDIO ANALYSIS PREVIOUSLY CONFIRMED" : "";
+
+    if (solved) {
+        for (let i = 0; i < 3; i++) {
+            markAudioTrackSolved(i);
+            updateAudioGuessLockoutDisplay(i);
+        }
+        document.getElementById("evidenceMessage004").style.color = "#7dff9f";
+        document.getElementById("evidenceMessage004").textContent = "✓ AUDIO ANALYSIS PREVIOUSLY CONFIRMED";
+    } else {
+        document.getElementById("evidenceMessage004").textContent = "";
+    }
 }
 
 function submitEvidence004() {
-    const supplied = [
-        document.getElementById("songAnswer01").value,
-        document.getElementById("songAnswer02").value,
-        document.getElementById("songAnswer03").value
-    ].map(normalizeAnswer);
-    const expected = SONG_ANSWERS.map(normalizeAnswer);
     const message = document.getElementById("evidenceMessage004");
-    const configured = expected.every(function(answer) {
-        return answer && !answer.startsWith("REPLACEWITH");
-    });
-    if (!configured) {
-        message.style.color = "#ffb36b";
-        message.textContent = "⚠ NPIS ADMINISTRATOR MUST CONFIGURE THE THREE SONG ANSWERS.";
-        return;
+    const expected = SONG_ANSWERS.map(normalizeAnswer);
+    let attemptedAny = false;
+    let wrongTracks = [];
+    let newlySolved = [];
+
+    for (let trackIndex = 0; trackIndex < 3; trackIndex++) {
+        if (isAudioTrackSolved(trackIndex)) continue;
+        if (getAudioGuessLockoutUntil(trackIndex) > Date.now()) {
+            startAudioGuessLockoutTimer(trackIndex);
+            continue;
+        }
+
+        const input = document.getElementById("songAnswer0" + (trackIndex + 1));
+        const answer = normalizeAnswer(input.value);
+        if (!answer) continue;
+
+        attemptedAny = true;
+
+        if (answer === expected[trackIndex]) {
+            markAudioTrackSolved(trackIndex);
+            clearAudioGuessLockout(trackIndex);
+            newlySolved.push(trackIndex + 1);
+            updateAudioGuessLockoutDisplay(trackIndex);
+        } else {
+            input.value = "";
+            setAudioGuessLockout(trackIndex);
+            startAudioGuessLockoutTimer(trackIndex);
+            wrongTracks.push(trackIndex + 1);
+        }
     }
-    if (supplied.every(function(answer, index) { return answer === expected[index]; })) {
+
+    const allSolved = [0,1,2].every(function(i) { return isAudioTrackSolved(i); });
+
+    if (allSolved) {
         message.style.color = "#7dff9f";
-        message.textContent = "✓ AUDIO INTELLIGENCE CONFIRMED";
+        message.textContent = "✓ AUDIO INTELLIGENCE CONFIRMED // ALL TRANSMISSIONS IDENTIFIED";
         setProgress(4);
         stopAllAudio();
+        stopAllAudioGuessLockoutTimers();
         document.getElementById("submitEvidenceButton004").disabled = true;
-        ["songAnswer01", "songAnswer02", "songAnswer03"].forEach(function(id) {
-            document.getElementById(id).disabled = true;
-        });
         document.getElementById("evidenceAccepted004").style.display = "block";
         document.getElementById("evidenceAccepted004").scrollIntoView({ behavior: "smooth", block: "center" });
-    } else {
+        return;
+    }
+
+    if (wrongTracks.length) {
         message.style.color = "#ff6666";
-        message.textContent = "⛔ AUDIO ANALYSIS REJECTED // ONE OR MORE TRACKS ARE INCORRECT";
+        message.textContent = "⛔ INCORRECT IDENTIFICATION // 2-HOUR LOCKOUT ACTIVATED FOR TRANSMISSION " + wrongTracks.join(", ");
+        return;
+    }
+
+    if (newlySolved.length) {
+        message.style.color = "#7dff9f";
+        message.textContent = "✓ TRANSMISSION " + newlySolved.join(", ") + " CONFIRMED // CONTINUE WITH REMAINING TRACKS";
+        return;
+    }
+
+    if (!attemptedAny) {
+        message.style.color = "#ffb36b";
+        message.textContent = "⚠ ENTER A SONG TITLE FOR AT LEAST ONE AVAILABLE TRANSMISSION.";
     }
 }
 
