@@ -438,46 +438,6 @@ button:disabled {
 
 
 /* =====================================
-   POST-LOGIN RECRUITMENT NOTICE
-===================================== */
-function recruitmentNoticeStorageKey() {
-    return "npis-yana-recruitment-notice-acknowledged";
-}
-
-function shouldShowRecruitmentNotice() {
-    const isYana = slugify(currentAgent) === "yana";
-    const alreadyAcknowledged =
-        localStorage.getItem(recruitmentNoticeStorageKey()) === "true";
-
-    return isYana && !alreadyAcknowledged;
-}
-
-function showPostLoginRecruitmentNotice() {
-    setScreen("dashboard");
-
-    document.getElementById("dashboardAgent").textContent =
-        "ELF: " + currentAgent.toUpperCase();
-
-    photoAvailable = false;
-    renderDashboard();
-    loadAgentPhoto();
-
-    if (shouldShowRecruitmentNotice()) {
-        document.getElementById("recruitmentNotice").style.display = "flex";
-    } else {
-        document.getElementById("recruitmentNotice").style.display = "none";
-    }
-}
-
-function acknowledgeRecruitmentNotice() {
-    if (slugify(currentAgent) === "yana") {
-        localStorage.setItem(recruitmentNoticeStorageKey(), "true");
-    }
-
-    document.getElementById("recruitmentNotice").style.display = "none";
-}
-
-/* =====================================
    DASHBOARD
 ===================================== */
 
@@ -3013,6 +2973,33 @@ function slugify(value) {
 
 }
 
+
+/* =====================================
+   POST-LOGIN RECRUITMENT NOTICE
+===================================== */
+function recruitmentNoticeStorageKey() {
+    return "npis-yana-recruitment-notice-acknowledged";
+}
+function shouldShowRecruitmentNotice() {
+    return slugify(currentAgent) === "yana" &&
+        localStorage.getItem(recruitmentNoticeStorageKey()) !== "true";
+}
+function showPostLoginRecruitmentNotice() {
+    setScreen("dashboard");
+    document.getElementById("dashboardAgent").textContent = "ELF: " + currentAgent.toUpperCase();
+    photoAvailable = false;
+    renderDashboard();
+    loadAgentPhoto();
+    const notice = document.getElementById("recruitmentNotice");
+    if (notice) notice.style.display = shouldShowRecruitmentNotice() ? "flex" : "none";
+}
+function acknowledgeRecruitmentNotice() {
+    if (slugify(currentAgent) === "yana") {
+        localStorage.setItem(recruitmentNoticeStorageKey(), "true");
+    }
+    const notice = document.getElementById("recruitmentNotice");
+    if (notice) notice.style.display = "none";
+}
 
 /* =====================================
    PROGRESS STORAGE
