@@ -1320,6 +1320,23 @@ button:disabled {
 .recruitment-action{margin-top:22px;text-align:center}
 @media(max-width:700px){.recruitment-file{padding:32px 28px}.recruitment-stamp{position:static;display:inline-block;margin:14px 0}.recruitment-top{flex-direction:column}}
 
+
+/* NPIS Wheel of Misfortune */
+#wheelOverlay{display:none;position:fixed;inset:0;z-index:1000;background:rgba(1,6,4,.95);align-items:center;justify-content:center;padding:18px;overflow:auto}
+.wheel-file{width:min(760px,96vw);max-height:94vh;overflow:auto;background:linear-gradient(#f7f0db,#e4d9b9);padding:30px;color:#192d22;border:5px solid #947b4d;box-shadow:0 0 65px #000}
+.wheel-file h2{text-align:center;font: bold clamp(24px,4vw,35px) Georgia,serif;margin:12px 0;color:#851f1f}
+.wheel-intro{text-align:center;line-height:1.6;font-size:13px}
+.wheel-disc{position:relative;width:min(340px,76vw);height:min(340px,76vw);margin:25px auto;border:9px solid #c1a16b;border-radius:50%;background:conic-gradient(#8e2626 0deg 60deg,#174b32 60deg 120deg,#9a7b41 120deg 180deg,#8e2626 180deg 240deg,#174b32 240deg 300deg,#9a7b41 300deg 360deg);box-shadow:0 10px 22px #0005;transition:transform 4s cubic-bezier(.14,.74,.12,1)}
+.wheel-disc::after{content:'NPIS';position:absolute;inset:39%;display:grid;place-items:center;border-radius:50%;background:#e8ddbd;border:4px solid #5b5039;font-weight:bold;font-size:15px}
+.wheel-pointer{text-align:center;font-size:30px;color:#9b2020;margin-bottom:-21px;position:relative;z-index:1}
+.wheel-symbol{position:absolute;color:#fff;font-size:30px;left:50%;top:50%;transform:rotate(var(--a)) translateY(-115px) rotate(calc(-1 * var(--a))) translate(-50%,-50%)}
+.wheel-task{display:none;border-left:5px solid #851f1f;background:#fff7;padding:18px;margin:16px 0;line-height:1.6}
+.wheel-task h3{margin:0 0 9px;color:#851f1f}
+.wheel-controls{text-align:center;margin-top:15px}
+.wheel-code{padding:12px;width:min(320px,100%);background:#fff9e9;border:1px solid #786d4e;text-align:center;text-transform:uppercase}
+.wheel-help{font-size:12px;line-height:1.6;text-align:center;margin:15px 0}
+.wheel-error{min-height:22px;text-align:center;color:#9b2020;font-weight:bold}
+@media(prefers-reduced-motion:reduce){.wheel-disc{transition:none}}
 </style>
 
 </head>
@@ -2539,21 +2556,21 @@ button:disabled {
                 <h3>TRANSMISSION 01</h3>
                 <button id="playTrack01" class="audio-play-button" type="button" onclick="playTimedTrack(0)">▶ PLAY TRANSMISSION</button>
                 <input id="songAnswer01" class="audio-answer" type="text" autocomplete="off" placeholder="Enter song title">
-                  <div id="audioLockoutPanel01" class="audio-lockout-panel" aria-live="polite">SECURITY LOCKOUT ACTIVE<br>NEW ATTEMPT AVAILABLE IN<br><span id="audioLockoutCountdown01">02:00:00</span></div>
+                  <div id="audioLockoutPanel01" class="audio-lockout-panel" aria-live="polite">SECURITY LOCKOUT ACTIVE<br>NEW ATTEMPT AVAILABLE IN<br><span id="audioLockoutCountdown01">00:05:00</span></div>
                 <audio id="audioTrack01" preload="metadata" src="audio/song-01.mp3"></audio>
             </section>
             <section class="audio-card">
                 <h3>TRANSMISSION 02</h3>
                 <button id="playTrack02" class="audio-play-button" type="button" onclick="playTimedTrack(1)">▶ PLAY TRANSMISSION</button>
                 <input id="songAnswer02" class="audio-answer" type="text" autocomplete="off" placeholder="Enter song title">
-                  <div id="audioLockoutPanel02" class="audio-lockout-panel" aria-live="polite">SECURITY LOCKOUT ACTIVE<br>NEW ATTEMPT AVAILABLE IN<br><span id="audioLockoutCountdown02">02:00:00</span></div>
+                  <div id="audioLockoutPanel02" class="audio-lockout-panel" aria-live="polite">SECURITY LOCKOUT ACTIVE<br>NEW ATTEMPT AVAILABLE IN<br><span id="audioLockoutCountdown02">00:05:00</span></div>
                 <audio id="audioTrack02" preload="metadata" src="audio/song-02.mp3"></audio>
             </section>
             <section class="audio-card">
                 <h3>TRANSMISSION 03</h3>
                 <button id="playTrack03" class="audio-play-button" type="button" onclick="playTimedTrack(2)">▶ PLAY TRANSMISSION</button>
                 <input id="songAnswer03" class="audio-answer" type="text" autocomplete="off" placeholder="Enter song title">
-                  <div id="audioLockoutPanel03" class="audio-lockout-panel" aria-live="polite">SECURITY LOCKOUT ACTIVE<br>NEW ATTEMPT AVAILABLE IN<br><span id="audioLockoutCountdown03">02:00:00</span></div>
+                  <div id="audioLockoutPanel03" class="audio-lockout-panel" aria-live="polite">SECURITY LOCKOUT ACTIVE<br>NEW ATTEMPT AVAILABLE IN<br><span id="audioLockoutCountdown03">00:05:00</span></div>
                 <audio id="audioTrack03" preload="metadata" src="audio/song-03.mp3"></audio>
             </section>
         </div>
@@ -2667,7 +2684,7 @@ button:disabled {
                 <div id="niceListLockoutPanel" class="lockout-panel" aria-live="polite">
                     SECURITY LOCKOUT ACTIVE<br>
                     NEW ATTEMPT AVAILABLE IN<br>
-                    <span id="niceListLockoutCountdown">02:00:00</span>
+                    <span id="niceListLockoutCountdown">00:05:00</span>
                 </div>
             </div>
         </div>
@@ -2779,12 +2796,42 @@ button:disabled {
     </main>
 </section>
 
+
+<div id="wheelOverlay" role="dialog" aria-modal="true" aria-labelledby="wheelTitle">
+ <div class="wheel-file">
+  <div class="evidence-topline"><span>NORTH POLE INTELLIGENCE SERVICE</span><span>DISCIPLINARY PROTOCOL // SS-2026</span></div>
+  <h2 id="wheelTitle">THE NPIS WHEEL OF MISFORTUNE</h2>
+  <p class="wheel-intro"><b>THREE INTELLIGENCE FAILURES DETECTED.</b><br>Headquarters has ordered an emergency elf training assignment. Spin the wheel to discover your fate.</p>
+  <div class="wheel-pointer">▼</div>
+  <div id="wheelDisc" class="wheel-disc" aria-label="Six possible NPIS disciplinary assignments">
+   <span class="wheel-symbol" style="--a:30deg">🎤</span><span class="wheel-symbol" style="--a:90deg">🦌</span><span class="wheel-symbol" style="--a:150deg">📸</span><span class="wheel-symbol" style="--a:210deg">☕</span><span class="wheel-symbol" style="--a:270deg">✍️</span><span class="wheel-symbol" style="--a:330deg">🧩</span>
+  </div>
+  <div class="wheel-controls"><button id="spinWheelButton" type="button" class="red-button" onclick="spinMisfortuneWheel()">SPIN THE WHEEL</button></div>
+  <div id="wheelTask" class="wheel-task"><h3 id="wheelTaskTitle"></h3><div id="wheelTaskDescription"></div></div>
+  <p class="wheel-help">Complete your assignment and request the clearance code from NPIS Headquarters at <b>boronsecretsanta@gmail.com</b>. If you prefer not to perform the task, Headquarters can also provide the code. No proof is required without your consent.</p>
+  <div class="wheel-controls"><input id="wheelCodeInput" class="wheel-code" placeholder="ENTER CLEARANCE CODE" autocomplete="off" aria-label="NPIS clearance code"><button type="button" class="green-button" style="margin-top:12px" onclick="submitMisfortuneCode()">VERIFY CLEARANCE CODE</button></div>
+  <div id="wheelError" class="wheel-error" aria-live="polite"></div>
+ </div>
+</div>
 <script>
 
 /* =====================================
    CONFIGURATION
 ===================================== */
 
+/* Game master: change this code before publishing and share only with the organizer.
+   Client-side code is not a secure secret; a backend is required for real enforcement. */
+const WHEEL_CLEARANCE_CODE = "ELFREDEEMED2026";
+const WRONG_ANSWER_COOLDOWN = 5 * 60 * 1000;
+const WHEEL_TASKS = [
+ {title:"THE CHRISTMAS CAROL CHALLENGE",description:"Sing at least 20 seconds of a Christmas song. You may send a recording to NPIS Headquarters."},
+ {title:"RUDOLPH'S APOLOGY",description:"Write a short formal apology to Rudolph for disappointing North Pole Intelligence."},
+ {title:"ELF OF SHAME",description:"Optionally take a festive photo holding a sign saying: I FAILED ELF SCHOOL. Never share a photo unless you want to."},
+ {title:"OPERATION HOT CHOCOLATE",description:"Offer a colleague a hot drink and announce that it is an official NPIS goodwill delivery."},
+ {title:"THE NAUGHTY LIST APPEAL",description:"Write a funny 50-word appeal explaining why Santa should keep you on the Nice List."},
+ {title:"EMERGENCY ELF TRAINING",description:"Solve a small extra riddle or mini-puzzle supplied by NPIS Headquarters."}
+];
+let wheelSpinTimer = null;
 const ACCESS_CODE =
     "SECRETSANTA2026";
 
@@ -2817,13 +2864,13 @@ const MUSIC_MAX_SECONDS = 30;
 
 /* Replace these answers when the physical puzzles are final. */
 const NICE_LIST_ANSWER = "DARYL";
-const NICE_LIST_LOCKOUT_DURATION = 2 * 60 * 60 * 1000;
+const NICE_LIST_LOCKOUT_DURATION = 5 * 60 * 1000;
 const LIBRARY_ANSWER = "REPLACE WITH LIBRARY ANSWER";
 const FINAL_PUZZLE_ANSWER = "REPLACE WITH FINAL PUZZLE ANSWER";
 
 let activeAudio = null;
 let activeAudioStopTimeout = null;
-const AUDIO_GUESS_LOCKOUT_DURATION = 2 * 60 * 60 * 1000;
+const AUDIO_GUESS_LOCKOUT_DURATION = 5 * 60 * 1000;
 let audioGuessLockoutIntervals = [null, null, null];
 let audioTrackSolved = [false, false, false];
 let niceListLockoutInterval = null;
@@ -2989,6 +3036,7 @@ function showPostLoginRecruitmentNotice() {
     loadAgentPhoto();
     const notice = document.getElementById("recruitmentNotice");
     if (notice) notice.style.display = shouldShowRecruitmentNotice() ? "flex" : "none";
+    if(wheelPending())showMisfortuneWheel();
 }
 function acknowledgeRecruitmentNotice() {
     if (slugify(currentAgent) === "yana") {
@@ -2996,6 +3044,63 @@ function acknowledgeRecruitmentNotice() {
     }
     const notice = document.getElementById("recruitmentNotice");
     if (notice) notice.style.display = "none";
+    if(wheelPending())showMisfortuneWheel();
+}
+
+
+/* =====================================
+   GLOBAL WRONG ANSWER / WHEEL PROTOCOL
+===================================== */
+function npisKey(suffix){return "npis-"+slugify(currentAgent)+"-"+suffix;}
+function wheelPending(){return localStorage.getItem(npisKey("wheel-pending"))==="true";}
+function getWrongCount(){return Math.max(0,Math.min(2,Number(localStorage.getItem(npisKey("wrong-count"))||0)));}
+function getGenericLockUntil(key){return Number(localStorage.getItem(npisKey("cooldown-"+key))||0);}
+function setGenericLock(key){localStorage.setItem(npisKey("cooldown-"+key),String(Date.now()+WRONG_ANSWER_COOLDOWN));}
+function genericLocked(key,message){const left=getGenericLockUntil(key)-Date.now();if(left>0){message.style.color="#ff6666";message.textContent="⛔ RETRY IN "+formatLockoutTime(left);return true;}return false;}
+function recordWrongAnswer(key,message){
+ setGenericLock(key);
+ const count=getWrongCount()+1;
+ message.style.color="#ff6666";
+ message.textContent="⛔ ERROR "+count+" OF 3 // 5-MINUTE LOCKOUT";
+ if(count>=3){localStorage.setItem(npisKey("wrong-count"),"0");localStorage.setItem(npisKey("wheel-pending"),"true");setTimeout(showMisfortuneWheel,100);}
+ else localStorage.setItem(npisKey("wrong-count"),String(count));
+}
+function recordSpecialWrongAnswer(message){
+ const count=getWrongCount()+1;
+ message.style.color="#ff6666";
+ message.textContent="⛔ ERROR "+count+" OF 3 // 5-MINUTE LOCKOUT";
+ if(count>=3){localStorage.setItem(npisKey("wrong-count"),"0");localStorage.setItem(npisKey("wheel-pending"),"true");setTimeout(showMisfortuneWheel,100);}
+ else localStorage.setItem(npisKey("wrong-count"),String(count));
+}
+function showMisfortuneWheel(){
+ if(!currentAgent||!wheelPending())return;
+ const overlay=document.getElementById("wheelOverlay");overlay.style.display="flex";
+ const stored=localStorage.getItem(npisKey("wheel-task"));
+ const taskIndex=stored===null?-1:Number(stored);
+ document.getElementById("spinWheelButton").disabled=taskIndex>=0;
+ document.getElementById("spinWheelButton").textContent=taskIndex>=0?"ASSIGNMENT SELECTED":"SPIN THE WHEEL";
+ document.getElementById("wheelTask").style.display=taskIndex>=0?"block":"none";
+ if(taskIndex>=0&&taskIndex<WHEEL_TASKS.length)showWheelTask(taskIndex);
+ document.getElementById("wheelError").textContent="";
+}
+function showWheelTask(index){const task=WHEEL_TASKS[index];document.getElementById("wheelTaskTitle").textContent=task.title;document.getElementById("wheelTaskDescription").textContent=task.description;document.getElementById("wheelTask").style.display="block";}
+function spinMisfortuneWheel(){
+ if(!wheelPending()||localStorage.getItem(npisKey("wheel-task"))!==null)return;
+ const button=document.getElementById("spinWheelButton");button.disabled=true;
+ const index=Math.floor(Math.random()*WHEEL_TASKS.length);
+ const disc=document.getElementById("wheelDisc");
+ disc.style.transform="rotate("+(1800+360-(index*60+30))+"deg)";
+ wheelSpinTimer=setTimeout(()=>{localStorage.setItem(npisKey("wheel-task"),String(index));showWheelTask(index);button.textContent="ASSIGNMENT SELECTED";wheelSpinTimer=null;},4100);
+}
+function submitMisfortuneCode(){
+ const value=document.getElementById("wheelCodeInput").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+ const expected=WHEEL_CLEARANCE_CODE.toUpperCase().replace(/[^A-Z0-9]/g,"");
+ if(value!==expected){document.getElementById("wheelError").textContent="⛔ CLEARANCE CODE REJECTED";return;}
+ if(wheelSpinTimer){clearTimeout(wheelSpinTimer);wheelSpinTimer=null;}
+ localStorage.removeItem(npisKey("wheel-pending"));localStorage.removeItem(npisKey("wheel-task"));
+ document.getElementById("wheelOverlay").style.display="none";
+ document.getElementById("wheelDisc").style.transform="rotate(0deg)";
+ document.getElementById("wheelCodeInput").value="";
 }
 
 /* =====================================
@@ -3771,6 +3876,7 @@ function submitEvidence001() {
     const message = document.getElementById("evidenceMessage001");
     const answer = normalizeEvidence001Answer(input.value);
     const acceptedAnswers = EVIDENCE001_SEQUENCE[evidence001Step];
+    if(genericLocked("001-"+evidence001Step,message))return;
 
     if (!answer) {
         message.style.color = "#ff6666";
@@ -3781,9 +3887,7 @@ function submitEvidence001() {
 
     if (!acceptedAnswers.includes(answer)) {
         message.style.color = "#ff6666";
-        message.textContent =
-            "⛔ ANSWER " + formatSequenceNumber(evidence001Step) +
-            " REJECTED // TRY AGAIN";
+        recordWrongAnswer("001-"+evidence001Step,message);
         input.value = "";
         input.focus();
         return;
@@ -3960,6 +4064,7 @@ function submitEvidence002() {
             );
 
 
+    if(genericLocked("002",message))return;
     if (
         answer ===
         "SANTACLAUS"
@@ -4009,6 +4114,7 @@ function submitEvidence002() {
 
             "⚠ NO IDENTIFICATION KEY DETECTED.";
 
+        if(answer)recordWrongAnswer("002",message);
         input.value =
             "";
 
@@ -4605,6 +4711,7 @@ function submitEvidence003() {
             );
 
 
+    if(genericLocked("003",message))return;
     if (
         answer ===
         "REDNOSE"
@@ -4654,6 +4761,7 @@ function submitEvidence003() {
 
             "⚠ NO NAVIGATION SIGNAL DETECTED.";
 
+        if(answer)recordWrongAnswer("003",message);
         input.value =
             "";
 
@@ -4896,6 +5004,7 @@ function submitEvidence004() {
             setAudioGuessLockout(trackIndex);
             startAudioGuessLockoutTimer(trackIndex);
             wrongTracks.push(trackIndex + 1);
+            recordSpecialWrongAnswer(message);
         }
     }
 
@@ -4915,7 +5024,7 @@ function submitEvidence004() {
 
     if (wrongTracks.length) {
         message.style.color = "#ff6666";
-        message.textContent = "⛔ INCORRECT IDENTIFICATION // 2-HOUR LOCKOUT ACTIVATED FOR TRANSMISSION " + wrongTracks.join(", ");
+        // The global error counter has already updated the message above.
         return;
     }
 
@@ -4953,6 +5062,8 @@ function verifyConfiguredAnswer(inputId, buttonId, messageId, acceptedId, config
     const message = document.getElementById(messageId);
     const expected = normalizeAnswer(configuredAnswer);
     const answer = normalizeAnswer(input.value);
+    const cooldownKey = "assignment-" + progressValue;
+    if(genericLocked(cooldownKey,message))return;
     if (!expected || expected.startsWith("REPLACEWITH")) {
         message.style.color = "#ffb36b";
         message.textContent = "⚠ NPIS ADMINISTRATOR MUST CONFIGURE THIS ANSWER.";
@@ -4969,6 +5080,7 @@ function verifyConfiguredAnswer(inputId, buttonId, messageId, acceptedId, config
     } else {
         message.style.color = "#ff6666";
         message.textContent = answer ? "⛔ EVIDENCE REJECTED // INVALID IDENTIFICATION KEY" : "⚠ NO IDENTIFICATION KEY DETECTED.";
+        if(answer)recordWrongAnswer(cooldownKey,message);
         input.value = "";
         input.focus();
     }
@@ -5120,8 +5232,10 @@ function submitEvidence005() {
     }
 
     setNiceListLockout();
+    recordSpecialWrongAnswer(message);
     input.value = "";
     startNiceListLockoutTimer();
+    message.textContent="⛔ ERROR "+(wheelPending()?3:getWrongCount())+" OF 3 // 5-MINUTE LOCKOUT";
 }
 function openEvidence006() { openPhysicalAssignment("evidence006", 5, 6, "evidenceCode006", "submitEvidenceButton006", "evidenceAccepted006", "evidenceMessage006"); }
 function submitEvidence006() { verifyConfiguredAnswer("evidenceCode006", "submitEvidenceButton006", "evidenceMessage006", "evidenceAccepted006", LIBRARY_ANSWER, 6, "✓ LIBRARY KEY CONFIRMED"); }
