@@ -2824,16 +2824,26 @@ button:disabled {
 const WHEEL_CLEARANCE_CODE = "ELFREDEEMED2026";
 const WRONG_ANSWER_COOLDOWN = 5 * 60 * 1000;
 const WHEEL_TASKS = [
- {title:"THE CHRISTMAS CAROL CHALLENGE",description:"Sing at least 20 seconds of a Christmas song. You may send a recording to NPIS Headquarters."},
+ {title:"THE CHRISTMAS CAROL CHALLENGE",description:"Sing at least 20 seconds of a Christmas song. Send a recording to NPIS Headquarters."},
  {title:"RUDOLPH'S APOLOGY",description:"Write a short formal apology to Rudolph for disappointing North Pole Intelligence."},
- {title:"ELF OF SHAME",description:"Optionally take a festive photo holding a sign saying: I FAILED ELF SCHOOL. Never share a photo unless you want to."},
- {title:"OPERATION HOT CHOCOLATE",description:"Offer a colleague a hot drink and announce that it is an official NPIS goodwill delivery."},
+ {title:"ELF OF SHAME",description:"Take an 'elf' photo holding a sign saying: I FAILED ELF SCHOOL."},
+ {title:"OPERATION HOT CHOCOLATE",description:"Offer a colleague a hot drink and announce that it is an official NPIS goodwill delivery. Share the picture in the Boron App."},
  {title:"THE NAUGHTY LIST APPEAL",description:"Write a funny 50-word appeal explaining why Santa should keep you on the Nice List."},
- {title:"EMERGENCY ELF TRAINING",description:"Solve a small extra riddle or mini-puzzle supplied by NPIS Headquarters."}
+ {title:"OPERATION ELF BACKUP",description:"Ask another elf for help. Enter their personal Elf Assistance Code below."}
 ];
 let wheelSpinTimer = null;
-const ACCESS_CODE =
-    "SECRETSANTA2026";
+/* =====================================
+   ELF ACCOUNTS - EDIT THESE VALUES
+   These are game-only credentials, visible in the HTML source.
+===================================== */
+const ELF_ACCOUNTS = {
+  "min-hon": { password: "MISTLETOE2026", assistanceCode: "HOLLY-MH-642" },
+  "igor": { password: "RUDOLPH2026", assistanceCode: "SLEIGH-IG-517" },
+  "anouk": { password: "SNOWFLAKE2026", assistanceCode: "STAR-AN-834" },
+  "luna": { password: "NORTHSTAR2026", assistanceCode: "MOON-LU-296" },
+  "fokke": { password: "JINGLE2026", assistanceCode: "BELLS-FO-731" },
+  "yana": { password: "SECRETSANTA2026", assistanceCode: "NORTH-YA-428" }
+};
 
 let currentAgent = "";
 let photoAvailable = false;
@@ -3083,7 +3093,7 @@ function showMisfortuneWheel(){
  if(taskIndex>=0&&taskIndex<WHEEL_TASKS.length)showWheelTask(taskIndex);
  document.getElementById("wheelError").textContent="";
 }
-function showWheelTask(index){const task=WHEEL_TASKS[index];document.getElementById("wheelTaskTitle").textContent=task.title;document.getElementById("wheelTaskDescription").textContent=task.description;document.getElementById("wheelTask").style.display="block";}
+function showWheelTask(index){const task=WHEEL_TASKS[index];document.getElementById("wheelTaskTitle").textContent=task.title;document.getElementById("wheelTaskDescription").textContent=task.description;document.getElementById("wheelTask").style.display="block";document.getElementById("wheelCodeInput").placeholder=index===5?"ELF ASSISTANCE CODE":"NPIS CLEARANCE CODE";}
 function spinMisfortuneWheel(){
  if(!wheelPending()||localStorage.getItem(npisKey("wheel-task"))!==null)return;
  const button=document.getElementById("spinWheelButton");button.disabled=true;
@@ -3095,13 +3105,21 @@ function spinMisfortuneWheel(){
 function submitMisfortuneCode(){
  const value=document.getElementById("wheelCodeInput").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
  const expected=WHEEL_CLEARANCE_CODE.toUpperCase().replace(/[^A-Z0-9]/g,"");
- if(value!==expected){document.getElementById("wheelError").textContent="⛔ CLEARANCE CODE REJECTED";return;}
+ const selected=localStorage.getItem(npisKey("wheel-task"));
+ let valid=value===expected;
+ if(!valid && selected==="5"){
+   
+   const own=slugify(currentAgent);
+   valid=Object.entries(ELF_ACCOUNTS).some(([username,account])=>username!==own && value===account.assistanceCode.toUpperCase().replace(/[^A-Z0-9]/g,""));
+ }
+ if(!valid){document.getElementById("wheelError").textContent="⛔ CLEARANCE CODE REJECTED";return;}
  if(wheelSpinTimer){clearTimeout(wheelSpinTimer);wheelSpinTimer=null;}
  localStorage.removeItem(npisKey("wheel-pending"));localStorage.removeItem(npisKey("wheel-task"));
  document.getElementById("wheelOverlay").style.display="none";
  document.getElementById("wheelDisc").style.transform="rotate(0deg)";
  document.getElementById("wheelCodeInput").value="";
 }
+
 
 /* =====================================
    PROGRESS STORAGE
@@ -3219,10 +3237,9 @@ function verifyIdentity() {
     }
 
 
-    if (
-        enteredCode !==
-        ACCESS_CODE
-    ) {
+    const account = ELF_ACCOUNTS[slugify(agentName)];
+    
+    if (!account || enteredCode !== account.password.toUpperCase()) {
 
         message.style.color =
             "#ff5f5f";
