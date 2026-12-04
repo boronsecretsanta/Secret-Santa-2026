@@ -2801,14 +2801,15 @@ button:disabled {
  <div class="wheel-file">
   <div class="evidence-topline"><span>NORTH POLE INTELLIGENCE SERVICE</span><span>DISCIPLINARY PROTOCOL // SS-2026</span></div>
   <h2 id="wheelTitle">THE NPIS WHEEL OF MISFORTUNE</h2>
-  <p class="wheel-intro"><b>THREE INTELLIGENCE FAILURES DETECTED.</b><br>Headquarters has ordered an emergency elf training assignment. Spin the wheel to discover your fate.</p>
+  <p class="wheel-intro"><b>THREE INTELLIGENCE FAILURES DETECTED.</b><br>Headquarters has ordered an emergency elf training assignment.<br>
+      Spin the wheel to discover your fate.</p>
   <div class="wheel-pointer">▼</div>
   <div id="wheelDisc" class="wheel-disc" aria-label="Six possible NPIS disciplinary assignments">
    <span class="wheel-symbol" style="--a:30deg">🎤</span><span class="wheel-symbol" style="--a:90deg">🦌</span><span class="wheel-symbol" style="--a:150deg">📸</span><span class="wheel-symbol" style="--a:210deg">☕</span><span class="wheel-symbol" style="--a:270deg">✍️</span><span class="wheel-symbol" style="--a:330deg">🧩</span>
   </div>
   <div class="wheel-controls"><button id="spinWheelButton" type="button" class="red-button" onclick="spinMisfortuneWheel()">SPIN THE WHEEL</button></div>
   <div id="wheelTask" class="wheel-task"><h3 id="wheelTaskTitle"></h3><div id="wheelTaskDescription"></div></div>
-  <p class="wheel-help">Complete your assignment and request the clearance code from NPIS Headquarters at <b>boronsecretsanta@gmail.com</b>. If you prefer not to perform the task, Headquarters can also provide the code. No proof is required without your consent.</p>
+  <p class="wheel-help">Complete your assignment and you will receive the clearance code from NPIS Headquarters. Send your file to <b>boronsecretsanta@gmail.com</b>.</p>
   <div class="wheel-controls"><input id="wheelCodeInput" class="wheel-code" placeholder="ENTER CLEARANCE CODE" autocomplete="off" aria-label="NPIS clearance code"><button type="button" class="green-button" style="margin-top:12px" onclick="submitMisfortuneCode()">VERIFY CLEARANCE CODE</button></div>
   <div id="wheelError" class="wheel-error" aria-live="polite"></div>
  </div>
@@ -2867,7 +2868,7 @@ const SONG_ANSWERS = [
    8 December 2026 12:00 = 1.2 seconds
 
    The additional duration doubles every complete 12-hour period. */
-const MUSIC_RELEASE_START = new Date(2026, 11, 7, 0, 0, 0);
+const MUSIC_RELEASE_START = new Date(2026, 11, 8, 0, 0, 0);
 const MUSIC_INITIAL_SECONDS = 0.5;
 const MUSIC_FIRST_INCREMENT = 0.1;
 const MUSIC_MAX_SECONDS = 30;
@@ -4807,12 +4808,11 @@ function getAvailableAudioSeconds(trackIndex) {
 
     const halfDaysPassed = Math.floor(
         elapsedMilliseconds /
-        (12 * 60 * 60 * 1000)
+        (2 * 60 * 60 * 1000)
     );
 
     const exponentialIncrease =
-        MUSIC_FIRST_INCREMENT *
-        (Math.pow(2, halfDaysPassed) - 1);
+        MUSIC_FIRST_INCREMENT * halfDaysPassed;
 
     return Math.min(
         MUSIC_MAX_SECONDS,
