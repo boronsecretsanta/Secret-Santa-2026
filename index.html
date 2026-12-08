@@ -2868,7 +2868,7 @@ const SONG_ANSWERS = [
    8 December 2026 12:00 = 1.2 seconds
 
    The additional duration doubles every complete 12-hour period. */
-const MUSIC_RELEASE_START = new Date(2026, 11, 8, 0, 0, 0);
+const MUSIC_RELEASE_START = new Date(2026, 11, 9, 0, 0, 0);
 const MUSIC_INITIAL_SECONDS = 0.5;
 const MUSIC_FIRST_INCREMENT = 0.1;
 const MUSIC_MAX_SECONDS = 30;
@@ -4155,12 +4155,12 @@ function isNightOperation() {
     return (
 
         hour >=
-        20
+        13
 
         ||
 
         hour <
-        6
+        12
 
     );
 
