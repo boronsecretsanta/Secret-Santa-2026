@@ -2710,93 +2710,62 @@ button:disabled {
      ELF ASSIGNMENT 006
 ===================================== -->
 <section id="evidence006" class="screen">
-    <main class="evidence-document">
-        <button class="back-button" type="button" onclick="showDashboard()">← RETURN TO DASHBOARD</button>
-        <div class="evidence-topline"><span>NORTH POLE INTELLIGENCE SERVICE</span><span>CASE SS-2026</span></div>
-        <h2>SECRETS SERVERD IN THE DARK</h2>
-        <div class="evidence-subtitle">ELF ASSIGNMENT 006 // KITCHEN FIELD OPERATION</div>
-        <div class="evidence-briefing">
-            <strong>OLFACTORY THREAT DETECTED</strong><br><br>
-        NPIS detected several unidentified smells coming from the kitchen.
-        Gingerbread? Cinnamon? Evidence being destroyed in an <strong>oven</strong>?
-        Proceed to the kitchen and follow your nose.
-        </div>
-        <div class="mission-prop">
-            <h3>// PRELIMINARY FIELD PROCEDURE</h3>
-            <ol>
-                <li>Proceed to the library when the final clues become available.</li>
-                <li>Locate the hidden NPIS book.</li>
-                <li>Use the supplied blacklight to reveal the marked letters.</li>
-                <li>Combine the letters in clue order.</li>
-                <li>Enter the recovered library key.</li>
-            </ol>
-        </div>
-        <div class="evidence-assignment">
-            <div class="evidence-steps"><strong>// RIDDLE FILE</strong><p id="libraryRiddlePlaceholder">
-            <ol>
-                <li>Proceed to the library when the final clues become available.</li>
-                <li>Uncover the hidden items.</li>
-                <li>Solve the puzzle.</li>
-                <li>Enter the recovered key.</li>
-            </ol></p>
-            </div>
-            <div class="code-box">
-                <label for="evidenceCode006">RECOVERED LIBRARY KEY</label>
-                <input id="evidenceCode006" class="evidence-input" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="ENTER KEY">
-                <button id="submitEvidenceButton006" class="green-button full-button" type="button" onclick="submitEvidence006()">SUBMIT EVIDENCE</button>
-                <div id="evidenceMessage006" class="message" aria-live="polite"></div>
-            </div>
-        </div>
-        <div id="evidenceAccepted006" class="evidence-accepted">
-            <h3 style="color:#1f6737;">✓ LIBRARY INTELLIGENCE CONFIRMED</h3>
-            <p>The blacklight message has been recovered.</p>
-            <div class="location-result" style="border-left-color:#286039;">LIBRARY OPERATION COMPLETE.<br><br>ELF ASSIGNMENT 007 HAS BEEN UNLOCKED.</div>
-            <div class="center" style="margin-top:18px;"><button class="green-button" type="button" onclick="showDashboard()">RETURN TO CASE DASHBOARD</button></div>
-        </div>
-    </main>
+ <main class="evidence-document">
+  <button class="back-button" type="button" onclick="showDashboard()">← RETURN TO DASHBOARD</button>
+  <div class="evidence-topline"><span>NORTH POLE INTELLIGENCE SERVICE</span><span>CASE SS-2026</span></div>
+  <h2>WHAT'S COOKING, SECRET SANTA?</h2>
+  <div class="evidence-subtitle">ELF ASSIGNMENT 006 // CHRISTMAS DINNER INTELLIGENCE</div>
+  <div class="evidence-briefing"><strong>CLASSIFIED CHRISTMAS MENU INTERCEPT</strong><br><br>
+   NPIS has intercepted Secret Santa's Christmas shopping list. The ingredients have been recovered, but the dinner menu remains classified.<br><br>
+   Intelligence suggests that the answers are hiding in the <strong>kitchen</strong>. Find the cookbook and recover <strong>ELF ENVELOPE 003</strong>.
+  </div>
+  <div class="mission-prop"><h3>// CULINARY FIELD ASSIGNMENT</h3><ol>
+   <li>Proceed to the kitchen.</li><li>Locate the hidden cookbook and ELF ENVELOPE 003.</li>
+   <li>Examine the shopping list in the envelope.</li><li>Identify the dishes Secret Santa could prepare with those ingredients.</li>
+   <li>Find each dish in the cookbook and note its page number.</li><li>Add all the relevant page numbers together. The total is your identification key.</li>
+  </ol></div>
+  <div class="evidence-assignment"><div class="evidence-steps"><strong>// RECIPE RECONSTRUCTION</strong><p>Ingredients reveal dishes. Dishes reveal pages. Add the page numbers to uncover the classified Christmas dinner code.</p></div>
+   <div class="code-box"><label for="evidenceCode006">SUM OF RECIPE PAGE NUMBERS</label>
+    <input id="evidenceCode006" class="evidence-input" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="ENTER TOTAL">
+    <button id="submitEvidenceButton006" class="green-button full-button" type="button" onclick="submitEvidence006()">SUBMIT MENU ANALYSIS</button>
+    <div id="evidenceMessage006" class="message" aria-live="polite"></div>
+   </div></div>
+  <div id="evidenceAccepted006" class="evidence-accepted"><h3 style="color:#1f6737">✓ CHRISTMAS MENU DECODED</h3>
+   <p>The cookbook intelligence and recipe page total have been confirmed.</p>
+   <div class="location-result" style="border-left-color:#286039">CHRISTMAS DINNER INVESTIGATION COMPLETE.<br><br>ELF ASSIGNMENT 007 HAS BEEN UNLOCKED.</div>
+   <div class="center" style="margin-top:18px"><button class="green-button" type="button" onclick="showDashboard()">RETURN TO CASE DASHBOARD</button></div>
+  </div>
+ </main>
 </section>
-
 <!-- =====================================
      ELF ASSIGNMENT 007
 ===================================== -->
 <section id="evidence007" class="screen">
-    <main class="evidence-document">
-        <button class="back-button" type="button" onclick="showDashboard()">← RETURN TO DASHBOARD</button>
-        <div class="evidence-topline"><span>NORTH POLE INTELLIGENCE SERVICE</span><span>CASE SS-2026</span></div>
-        <h2>THE FINAL PIECE</h2>
-        <div class="evidence-subtitle">ELF ASSIGNMENT 007 // FINAL PHYSICAL ASSEMBLY</div>
-        <div class="evidence-briefing">
-            <strong>FINAL ASSEMBLY REQUIRED</strong><br><br>
-            The last NPIS identification key has been divided across a physical puzzle. Assemble every piece correctly, then turn the completed puzzle over. The final answer is printed on the reverse side.
-        </div>
-        <div class="mission-prop">
-            <h3>// FINAL PROCEDURE</h3>
-            <ol>
-                <li>Recover all physical puzzle pieces.</li>
-                <li>Complete the image without forcing any pieces.</li>
-                <li>Carefully turn the finished puzzle over.</li>
-                <li>Enter the answer shown on the reverse side.</li>
-            </ol>
-        </div>
-        <div class="evidence-assignment">
-            <div class="evidence-steps"><strong>// CASE WARNING</strong><p>The case cannot be closed until the complete physical puzzle has been verified.</p></div>
-            <div class="code-box">
-                <label for="evidenceCode007">FINAL CASE KEY</label>
-                <input id="evidenceCode007" class="evidence-input" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="ENTER FINAL KEY">
-                <button id="submitEvidenceButton007" class="green-button full-button" type="button" onclick="submitEvidence007()">CLOSE CASE</button>
-                <div id="evidenceMessage007" class="message" aria-live="polite"></div>
-            </div>
-        </div>
-        <div id="evidenceAccepted007" class="evidence-accepted">
-            <h3 style="color:#1f6737;">✓ CASE COMPLETE</h3>
-            <p>All seven NPIS assignments have been completed.</p>
-            <div class="location-result" style="border-left-color:#286039;">CASE SS-2026 CLOSED.<br><br>SECRET SANTA INVESTIGATION COMPLETE.</div>
-            <div class="center" style="margin-top:18px;"><button class="green-button" type="button" onclick="showDashboard()">RETURN TO CASE DASHBOARD</button></div>
-        </div>
-    </main>
+ <main class="evidence-document">
+  <button class="back-button" type="button" onclick="showDashboard()">← RETURN TO DASHBOARD</button>
+  <div class="evidence-topline"><span>NORTH POLE INTELLIGENCE SERVICE</span><span>CASE SS-2026</span></div>
+  <h2>PUZZLE IN THE DARK</h2>
+  <div class="evidence-subtitle">ELF ASSIGNMENT 007 // FINAL PHYSICAL ASSEMBLY</div>
+  <div class="evidence-briefing"><strong>FINAL NIGHT-TIME INTELLIGENCE</strong><br><br>
+   The final NPIS evidence has been scattered across a physical puzzle. Piece together the picture, then examine the reverse side to recover three Christmas symbols. Darkness may hide the truth, but a completed puzzle reveals it.
+  </div>
+  <div class="mission-prop"><h3>// FINAL PROCEDURE</h3><ol>
+   <li>Recover the physical puzzle and assemble all pieces.</li><li>Carefully turn the completed puzzle over.</li>
+   <li>Identify the three symbols hidden on the back.</li><li>Enter all three symbols below. Their order does not matter.</li>
+  </ol></div>
+  <div class="evidence-assignment"><div class="evidence-steps"><strong>// FINAL CASE WARNING</strong><p>Three symbols are required to close the case. Separate the words with spaces or commas.</p></div>
+   <div class="code-box"><label for="evidenceCode007">THREE RECOVERED CHRISTMAS SYMBOLS</label>
+    <input id="evidenceCode007" class="evidence-input" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="ENTER THREE SYMBOLS" style="font-size:15px;letter-spacing:2px">
+    <button id="submitEvidenceButton007" class="green-button full-button" type="button" onclick="submitEvidence007()">CLOSE CASE</button>
+    <div id="evidenceMessage007" class="message" aria-live="polite"></div>
+   </div></div>
+  <div id="evidenceAccepted007" class="evidence-accepted"><h3 style="color:#1f6737">✓ CASE COMPLETE</h3>
+   <p>All seven NPIS assignments have been completed.</p>
+   <div class="location-result" style="border-left-color:#286039">CASE SS-2026 CLOSED.<br><br>SECRET SANTA INVESTIGATION COMPLETE.</div>
+   <div class="center" style="margin-top:18px"><button class="green-button" type="button" onclick="showDashboard()">RETURN TO CASE DASHBOARD</button></div>
+  </div>
+ </main>
 </section>
-
-
 <div id="wheelOverlay" role="dialog" aria-modal="true" aria-labelledby="wheelTitle">
  <div class="wheel-file">
   <div class="evidence-topline"><span>NORTH POLE INTELLIGENCE SERVICE</span><span>DISCIPLINARY PROTOCOL // SS-2026</span></div>
@@ -2876,8 +2845,8 @@ const MUSIC_MAX_SECONDS = 30;
 /* Replace these answers when the physical puzzles are final. */
 const NICE_LIST_ANSWER = "DARYL";
 const NICE_LIST_LOCKOUT_DURATION = 5 * 60 * 1000;
-const LIBRARY_ANSWER = "REPLACE WITH LIBRARY ANSWER";
-const FINAL_PUZZLE_ANSWER = "REPLACE WITH FINAL PUZZLE ANSWER";
+const CHRISTMAS_DINNER_PAGE_TOTAL = "REPLACE WITH PAGE TOTAL";
+
 
 let activeAudio = null;
 let activeAudioStopTimeout = null;
@@ -2893,8 +2862,8 @@ const envelopeData = [
     { number: 3, title: "WILL YOU GUIDE MY SLEIGH TONIGHT?", type: "NIGHT NAVIGATION SIGNAL" },
     { number: 4, title: "SOUNDS LIKE CHRISTMAS", type: "SOUNDS LIKE CHRISTMAS" },
     { number: 5, title: "WHO IS ON THE NICE LIST", type: "WHO IS ON THE NICE LIST" },
-    { number: 6, title: "SECRETS SERVERD IN THE DARK", type: "SECRETS SERVERD IN THE DARK" },
-    { number: 7, title: "THE LAST PIECE OF THE PUZZLE", type: "THE LAST PIECE OF THE PUZZLE" }
+    { number: 6, title: "WHAT'S COOKING, SECRET SANTA?", type: "CHRISTMAS DINNER INTELLIGENCE" },
+    { number: 7, title: "PUZZLE IN THE DARK", type: "FINAL PHYSICAL ASSEMBLY" }
 ];
 
 
@@ -5255,9 +5224,30 @@ function submitEvidence005() {
     message.textContent="⛔ ERROR "+(wheelPending()?3:getWrongCount())+" OF 3 // 5-MINUTE LOCKOUT";
 }
 function openEvidence006() { openPhysicalAssignment("evidence006", 5, 6, "evidenceCode006", "submitEvidenceButton006", "evidenceAccepted006", "evidenceMessage006"); }
-function submitEvidence006() { verifyConfiguredAnswer("evidenceCode006", "submitEvidenceButton006", "evidenceMessage006", "evidenceAccepted006", LIBRARY_ANSWER, 6, "✓ LIBRARY KEY CONFIRMED"); }
+function submitEvidence006() { verifyConfiguredAnswer("evidenceCode006", "submitEvidenceButton006", "evidenceMessage006", "evidenceAccepted006", CHRISTMAS_DINNER_PAGE_TOTAL, 6, "✓ CHRISTMAS MENU CONFIRMED"); }
 function openEvidence007() { openPhysicalAssignment("evidence007", 6, 7, "evidenceCode007", "submitEvidenceButton007", "evidenceAccepted007", "evidenceMessage007"); }
-function submitEvidence007() { verifyConfiguredAnswer("evidenceCode007", "submitEvidenceButton007", "evidenceMessage007", "evidenceAccepted007", FINAL_PUZZLE_ANSWER, 7, "✓ FINAL CASE KEY CONFIRMED"); }
+function submitEvidence007() {
+ const input=document.getElementById("evidenceCode007");
+ const button=document.getElementById("submitEvidenceButton007");
+ const message=document.getElementById("evidenceMessage007");
+ if(genericLocked("assignment-7",message))return;
+ const words=input.value.trim().toUpperCase().split(/[\s,;|+&]+/).filter(Boolean);
+ const normalized=words.map(w=>w.replace(/[^A-Z]/g,""));
+ const correct=normalized.length===3 && new Set(normalized).size===3 &&
+   normalized.includes("BELL") && normalized.includes("STAR") &&
+   (normalized.includes("GIFT") || normalized.includes("PRESENT"));
+ if(correct){
+   message.style.color="#7dff9f";
+   message.textContent="✓ THREE CHRISTMAS SYMBOLS CONFIRMED";
+   setProgress(7);input.disabled=true;button.disabled=true;
+   document.getElementById("evidenceAccepted007").style.display="block";
+   document.getElementById("evidenceAccepted007").scrollIntoView({behavior:"smooth",block:"center"});
+ }else if(!normalized.length){
+   message.style.color="#ff6666";message.textContent="⚠ ENTER THREE SYMBOLS.";
+ }else{
+   recordWrongAnswer("assignment-7",message);input.value="";input.focus();
+ }
+}
 
 /* =====================================
    LOCK TERMINAL
