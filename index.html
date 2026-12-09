@@ -2716,16 +2716,40 @@ button:disabled {
   <h2>WHAT'S COOKING, SECRET SANTA?</h2>
   <div class="evidence-subtitle">ELF ASSIGNMENT 006 // CHRISTMAS DINNER INTELLIGENCE</div>
   <div class="evidence-briefing"><strong>CLASSIFIED CHRISTMAS MENU INTERCEPT</strong><br><br>
-   NPIS has intercepted Secret Santa's Christmas shopping list. The ingredients have been recovered, but the dinner menu remains classified.<br><br>
-   Intelligence suggests that the answers are hiding in the <strong>kitchen</strong>. Find the cookbook and recover <strong>ELF ENVELOPE 003</strong>.
+   NPIS has intercepted Secret Santa's Christmas shopping activity. The photo's have been recovered, but the dinner menu remains classified.<br><br>
   </div>
-  <div class="mission-prop"><h3>// CULINARY FIELD ASSIGNMENT</h3><ol>
-   <li>Proceed to the kitchen.</li><li>Locate the hidden cookbook and ELF ENVELOPE 003.</li>
-   <li>Examine the shopping list in the envelope.</li><li>Identify the dishes Secret Santa could prepare with those ingredients.</li>
-   <li>Find each dish in the cookbook and note its page number.</li><li>Add all the relevant page numbers together. The total is your identification key.</li>
-  </ol></div>
-  <div class="evidence-assignment"><div class="evidence-steps"><strong>// RECIPE RECONSTRUCTION</strong><p>Ingredients reveal dishes. Dishes reveal pages. Add the page numbers to uncover the classified Christmas dinner code.</p></div>
-   <div class="code-box"><label for="evidenceCode006">SUM OF RECIPE PAGE NUMBERS</label>
+        <div class="location-riddle">
+
+            <strong
+                style="
+                    display:block;
+                    margin-bottom:15px;
+                    color:#922626;
+                    font-family:'Courier New',monospace;
+                    font-size:11px;
+                    font-style:normal;
+                    letter-spacing:2px;
+                "
+            >
+                // INTERCEPTED LOCATION CLUE
+            </strong>
+            The trail grows<strong> cold </strong>, but don't despair,
+            <br>
+            A secret recipe waits somewhere.
+            <br><br>
+            Where pots and pans prepare a treat,
+            <br>
+            you'll find the clues to what secret santa will eat.
+        </div>
+  <div class="evidence-assignment"><div class="evidence-steps"><strong>// CULINARY FIELD ASSIGNEMNT</strong></div>
+            <ol>
+                <li>Proceed to location.</li>
+                <li>Locate <strong>ELF ENVELOPE 003</strong>.</li>
+                <li>Discover what Secret Santa is going to prepare.</li>
+                <li>Add all the relevant page numbers together.</li>
+                <li>The total is your identification key.</li>
+      </ol>
+      <div class="code-box"><label for="evidenceCode006">SUM OF RECIPE PAGE NUMBERS</label>
     <input id="evidenceCode006" class="evidence-input" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="ENTER TOTAL">
     <button id="submitEvidenceButton006" class="green-button full-button" type="button" onclick="submitEvidence006()">SUBMIT MENU ANALYSIS</button>
     <div id="evidenceMessage006" class="message" aria-live="polite"></div>
@@ -2862,8 +2886,8 @@ const envelopeData = [
     { number: 3, title: "WILL YOU GUIDE MY SLEIGH TONIGHT?", type: "NIGHT NAVIGATION SIGNAL" },
     { number: 4, title: "SOUNDS LIKE CHRISTMAS", type: "SOUNDS LIKE CHRISTMAS" },
     { number: 5, title: "WHO IS ON THE NICE LIST", type: "WHO IS ON THE NICE LIST" },
-    { number: 6, title: "WHAT'S COOKING, SECRET SANTA?", type: "CHRISTMAS DINNER INTELLIGENCE" },
-    { number: 7, title: "PUZZLE IN THE DARK", type: "FINAL PHYSICAL ASSEMBLY" }
+    { number: 6, title: "WHAT'S COOKING, SECRET SANTA?", type: "WHAT'S COOKING, SECRET SANTA?" },
+    { number: 7, title: "PUZZLE IN THE DARK", type: "PUZZLE IN THE DARK" }
 ];
 
 
