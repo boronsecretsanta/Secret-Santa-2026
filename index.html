@@ -2791,7 +2791,7 @@ button:disabled {
 
 /* Game master: change this code before publishing and share only with the organizer.
    Client-side code is not a secure secret; a backend is required for real enforcement. */
-const WHEEL_CLEARANCE_CODE = "ELFREDEEMED2026";
+const WHEEL_CLEARANCE_CODE = "GOODJOBELF";
 const WRONG_ANSWER_COOLDOWN = 5 * 60 * 1000;
 const WHEEL_TASKS = [
  {title:"THE CHRISTMAS CAROL CHALLENGE",description:"Sing at least 20 seconds of a Christmas song. Send a recording to NPIS Headquarters."},
@@ -3041,7 +3041,7 @@ function recordWrongAnswer(key,message){
  setGenericLock(key);
  const count=getWrongCount()+1;
  message.style.color="#ff6666";
- message.textContent="⛔ ERROR "+count+" OF 3 // 5-MINUTE LOCKOUT";
+ message.textContent="⛔ ERROR "+count+" OF 5 // 5-MINUTE LOCKOUT";
  if(count>=3){localStorage.setItem(npisKey("wrong-count"),"0");localStorage.setItem(npisKey("wheel-pending"),"true");setTimeout(showMisfortuneWheel,100);}
  else localStorage.setItem(npisKey("wrong-count"),String(count));
 }
@@ -3049,7 +3049,7 @@ function recordSpecialWrongAnswer(message){
  const count=getWrongCount()+1;
  message.style.color="#ff6666";
  message.textContent="⛔ ERROR "+count+" OF 3 // 5-MINUTE LOCKOUT";
- if(count>=3){localStorage.setItem(npisKey("wrong-count"),"0");localStorage.setItem(npisKey("wheel-pending"),"true");setTimeout(showMisfortuneWheel,100);}
+ if(count>=5){localStorage.setItem(npisKey("wrong-count"),"0");localStorage.setItem(npisKey("wheel-pending"),"true");setTimeout(showMisfortuneWheel,100);}
  else localStorage.setItem(npisKey("wrong-count"),String(count));
 }
 function showMisfortuneWheel(){
