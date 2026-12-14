@@ -1337,6 +1337,19 @@ button:disabled {
 .wheel-help{font-size:12px;line-height:1.6;text-align:center;margin:15px 0}
 .wheel-error{min-height:22px;text-align:center;color:#9b2020;font-weight:bold}
 @media(prefers-reduced-motion:reduce){.wheel-disc{transition:none}}
+
+/* NPIS FINAL CASE REPORT */
+#finalCaseReport{position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;overflow:auto;padding:24px;background:radial-gradient(circle at 50% 20%,#193329,#02070c 80%)}
+.final-report-paper{position:relative;width:min(800px,96vw);max-height:94vh;overflow:auto;padding:42px 52px;border:10px solid #947b4d;background:linear-gradient(#f8f1dc,#e6d9b8);color:#213428;box-shadow:0 30px 80px #000c}
+.final-report-paper:before{content:"";position:absolute;inset:13px;border:1px solid #857b60;pointer-events:none}
+.final-report-top{display:flex;justify-content:space-between;gap:15px;padding-bottom:15px;border-bottom:2px solid #263c2c;font-size:11px;font-weight:bold;letter-spacing:2px}
+.final-report-paper h2{font: bold clamp(26px,5vw,43px) Georgia,serif;text-align:center;margin:25px 0 10px;color:#183b2a}
+.final-report-stamp{margin:18px auto;width:max-content;max-width:100%;padding:10px 18px;border:5px solid #256c40;color:#256c40;font:bold 18px Arial,sans-serif;letter-spacing:3px;transform:rotate(-4deg)}
+.final-report-body{font:17px/1.7 Georgia,serif;text-align:center;margin:25px auto;max-width:590px}
+.final-report-question{margin:28px 0;padding:22px;border-block:2px solid #7c2828;color:#851f1f;font:bold clamp(21px,4vw,32px) Georgia,serif;text-align:center}
+.final-report-instruction{font-size:14px;text-align:center;line-height:1.7;letter-spacing:1px}
+.final-report-actions{text-align:center;margin-top:26px}
+@media(max-width:600px){.final-report-paper{padding:32px 25px}.final-report-top{flex-direction:column}.final-report-body{font-size:15px}}
 </style>
 
 </head>
@@ -2808,6 +2821,25 @@ button:disabled {
   <div id="wheelError" class="wheel-error" aria-live="polite"></div>
  </div>
 </div>
+
+<!-- FINAL NPIS CASE REPORT: displayed after Assignment 007 is solved -->
+<section id="finalCaseReport" role="dialog" aria-modal="true" aria-labelledby="finalCaseTitle">
+ <div class="final-report-paper">
+  <div class="final-report-top"><span>NORTH POLE INTELLIGENCE SERVICE</span><span>CASE SS-2026 // FINAL REPORT</span></div>
+  <h2 id="finalCaseTitle">NPIS FINAL CASE REPORT</h2>
+  <div class="final-report-stamp">INVESTIGATION COMPLETE</div>
+  <p class="final-report-instruction"><b>CASE SS-2026</b><br><b>STATUS: INVESTIGATION COMPLETE</b></p>
+  <div class="final-report-body">
+   <p>Congratulations, <strong id="finalAgentName">Agent</strong>.</p>
+   <p>Seven assignments. Countless clues.<br>A few questionable decisions.<br>And perhaps one too many encounters with the Wheel of Misfortune.</p>
+   <p>You have successfully completed the investigation.</p>
+   <p><b>But one final question remains...</b></p>
+  </div>
+  <div class="final-report-question">WHO IS SECRET SANTA?</div>
+  <p class="final-report-instruction"><i>Some secrets are not meant to be solved online.</i><br><br><strong>REPORT TO NPIS HEADQUARTERS FOR YOUR FINAL BRIEFING.</strong></p>
+  <div class="final-report-actions"><button class="green-button" type="button" onclick="closeFinalCaseReport()">ACKNOWLEDGE FINAL REPORT</button></div>
+ </div>
+</section>
 <script>
 
 /* =====================================
@@ -5253,6 +5285,17 @@ function submitEvidence005() {
 function openEvidence006() { openPhysicalAssignment("evidence006", 5, 6, "evidenceCode006", "submitEvidenceButton006", "evidenceAccepted006", "evidenceMessage006"); }
 function submitEvidence006() { verifyConfiguredAnswer("evidenceCode006", "submitEvidenceButton006", "evidenceMessage006", "evidenceAccepted006", CHRISTMAS_DINNER_PAGE_TOTAL, 6, "✓ CHRISTMAS MENU CONFIRMED"); }
 function openEvidence007() { openPhysicalAssignment("evidence007", 6, 7, "evidenceCode007", "submitEvidenceButton007", "evidenceAccepted007", "evidenceMessage007"); }
+function showFinalCaseReport(){
+ if(getProgress()<7)return;
+ const report=document.getElementById("finalCaseReport");
+ document.getElementById("finalAgentName").textContent="Agent "+currentAgent.toUpperCase();
+ report.style.display="flex";
+ report.scrollTop=0;
+}
+function closeFinalCaseReport(){
+ document.getElementById("finalCaseReport").style.display="none";
+ showDashboard();
+}
 function submitEvidence007() {
  const input=document.getElementById("evidenceCode007");
  const button=document.getElementById("submitEvidenceButton007");
@@ -5269,6 +5312,7 @@ function submitEvidence007() {
    setProgress(7);input.disabled=true;button.disabled=true;
    document.getElementById("evidenceAccepted007").style.display="block";
    document.getElementById("evidenceAccepted007").scrollIntoView({behavior:"smooth",block:"center"});
+   showFinalCaseReport();
  }else if(!normalized.length){
    message.style.color="#ff6666";message.textContent="⚠ ENTER THREE SYMBOLS.";
  }else{
