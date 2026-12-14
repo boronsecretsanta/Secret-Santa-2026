@@ -2837,7 +2837,7 @@ button:disabled {
   </div>
   <div class="final-report-question">WHO IS SECRET SANTA?</div>
   <p class="final-report-instruction"><i>Some secrets are not meant to be solved online.</i><br><br><strong>SEE YOU ON THURSDAY 17th DECEMBER. THERE YOU WILL RECEIVE YOUR CLUE.</strong></p>
-  <div class="final-report-actions"><button class="green-button" type="button" onclick="closeFinalCaseReport()">ACKNOWLEDGE FINAL REPORT</button></div>
+  <div class="final-report-actions"><button class="green-button" type="button" onclick="closeFinalCaseReport()">LOCK TERMINAL</button></div>
  </div>
 </section>
 <script>
@@ -3068,6 +3068,10 @@ function shouldShowRecruitmentNotice() {
         localStorage.getItem(recruitmentNoticeStorageKey()) !== "true";
 }
 function showPostLoginRecruitmentNotice() {
+    if (currentAgent && getProgress() >= 7) {
+        showFinalCaseReport();
+        return;
+    }
     setScreen("dashboard");
     document.getElementById("dashboardAgent").textContent = "ELF: " + currentAgent.toUpperCase();
     photoAvailable = false;
@@ -3363,6 +3367,10 @@ function showAccessGranted() {
 ===================================== */
 
 function showDashboard() {
+    if (currentAgent && getProgress() >= 7) {
+        showFinalCaseReport();
+        return;
+    }
 
     setScreen("dashboard");
 
@@ -5287,6 +5295,8 @@ function submitEvidence006() { verifyConfiguredAnswer("evidenceCode006", "submit
 function openEvidence007() { openPhysicalAssignment("evidence007", 6, 7, "evidenceCode007", "submitEvidenceButton007", "evidenceAccepted007", "evidenceMessage007"); }
 function showFinalCaseReport(){
  if(getProgress()<7)return;
+ setScreen("landing");
+ document.getElementById("recruitmentNotice").style.display="none";
  const report=document.getElementById("finalCaseReport");
  document.getElementById("finalAgentName").textContent="Agent "+currentAgent.toUpperCase();
  report.style.display="flex";
@@ -5294,7 +5304,7 @@ function showFinalCaseReport(){
 }
 function closeFinalCaseReport(){
  document.getElementById("finalCaseReport").style.display="none";
- showDashboard();
+ lockTerminal();
 }
 function submitEvidence007() {
  const input=document.getElementById("evidenceCode007");
