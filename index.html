@@ -1707,6 +1707,20 @@ button:disabled {
      DASHBOARD
 ===================================== -->
 
+  <!-- ASSIGNMENT 007 CORRECTION NOTICE -->
+  <div id="assignment007Notice" class="recruitment-overlay" role="dialog" aria-modal="true" aria-labelledby="assignment007NoticeTitle" style="z-index:1100">
+    <div class="recruitment-file">
+      <div class="recruitment-top"><span>NORTH POLE INTELLIGENCE SERVICE</span><span>CASE SS-2026 // CORRECTION</span></div>
+      <div class="recruitment-stamp">REVISED</div>
+      <h2 id="assignment007NoticeTitle">⚠ ATTENTION! ASSIGNMENT 007 REVISED</h2>
+      <div class="recruitment-subtitle">URGENT INTELLIGENCE UPDATE</div>
+      <div class="recruitment-body">NPIS Headquarters has identified an error in the original mission briefing.<br><br>
+        <strong>The three blacklight symbols are on the FRONT of the puzzle, NOT the back.</strong><br><br>
+        Assemble the puzzle and inspect the front using a blacklight. All other mission instructions remain unchanged.
+      </div>
+      <div class="recruitment-action"><button class="green-button" type="button" onclick="acknowledgeAssignment007Notice()">ACKNOWLEDGE REVISION</button></div>
+    </div>
+  </div>
 <section id="dashboard">
 
     <div class="dashboard-shell">
@@ -2785,11 +2799,11 @@ button:disabled {
   <h2>PUZZLE IN THE DARK</h2>
   <div class="evidence-subtitle">ELF ASSIGNMENT 007 // FINAL PHYSICAL ASSEMBLY</div>
   <div class="evidence-briefing"><strong>FINAL NIGHT-TIME INTELLIGENCE</strong><br><br>
-   The final NPIS evidence has been scattered across a physical puzzle. Piece together the picture, then examine the reverse side to recover three Christmas symbols. Darkness may hide the truth, but a completed puzzle reveals it.
+   The final NPIS evidence has been scattered across a physical puzzle. Piece together the picture, then examine the front side under blacklight to recover three Christmas symbols. Darkness may hide the truth, but a completed puzzle reveals it.
   </div>
   <div class="mission-prop"><h3>// FINAL PROCEDURE</h3><ol>
-   <li>Recover the physical puzzle and assemble all pieces.</li><li>Carefully turn the completed puzzle over.</li>
-   <li>Identify the three symbols hidden on the back.</li><li>Enter all three symbols below. Their order does not matter.</li>
+   <li>Recover the physical puzzle and assemble all pieces.</li><li>Shine a blacklight on the front of the completed puzzle.</li>
+   <li>Identify the three symbols hidden on the front.</li><li>Enter all three symbols below. Their order does not matter.</li>
   </ol></div>
   <div class="evidence-assignment"><div class="evidence-steps"><strong>// FINAL CASE WARNING</strong><p>Three symbols are required to close the case. Separate the words with spaces or commas.</p></div>
    <div class="code-box"><label for="evidenceCode007">THREE RECOVERED CHRISTMAS SYMBOLS</label>
@@ -3067,6 +3081,13 @@ function shouldShowRecruitmentNotice() {
     return slugify(currentAgent) === "yana" &&
         localStorage.getItem(recruitmentNoticeStorageKey()) !== "true";
 }
+  function acknowledgeAssignment007Notice() {
+      document.getElementById("assignment007Notice").style.display = "none";
+      showPostLoginRecruitmentNotice();
+  }
+  function showPostLoginNotices() {
+      document.getElementById("assignment007Notice").style.display = "flex";
+  }
 function showPostLoginRecruitmentNotice() {
     if (currentAgent && getProgress() >= 7) {
         showFinalCaseReport();
@@ -3355,7 +3376,7 @@ function showAccessGranted() {
     );
 
     setTimeout(
-        showPostLoginRecruitmentNotice,
+        showPostLoginNotices,
         4500
     );
 
